@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>わたしの未来デザイン帳｜はじめての副業診断</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Zen+Maru+Gothic:wght@400;700;900&display=swap');
+
+        :root {
+            --soft-yellow: #fffdf0;
+            --main-coral: #ff8e8e;
+            --main-orange: #ffb347;
+            --leaf-green: #a8dadc;
+            --text-gray: #5a5a5a;
+        }
+
+        body {
+            font-family: "UD Digi Kyokasho N-R", "UD デジタル 教科書体 N-R", "Zen Maru Gothic", sans-serif;
+            background-color: var(--soft-yellow);
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .title-font {
+            font-family: "Kiwi Maru", serif;
+            font-weight: 500;
+        }
+
+        /* 優しい手書き風のカード */
+        .note-card {
+            background: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 10px 0px rgba(255, 179, 71, 0.1);
+            border: 2px solid #ffeeba;
+            transition: all 0.3s ease;
+        }
+
+        .choice-btn {
+            background: #fff;
+            border: 2px solid #f0f0f0;
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+        }
+
+        .choice-btn:hover {
+            border-color: var(--main-orange);
+            background-color: #fff9f0;
+            transform: translateY(-2px);
+        }
+
+        /* 診断ボタン */
+        .btn-go {
+            background: linear-gradient(to right, #ffb347, #ff8e8e);
+            color: white;
+            font-weight: 900;
+            box-shadow: 0 6px 15px rgba(255, 142, 142, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-go:hover {
+            transform: scale(1.05);
+            filter: brightness(1.05);
+        }
+
+        /* アニメーション */
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hidden { display: none !important; }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ffb347;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-24">
+
+    <!-- ヘッダー -->
+    <header class="py-12 px-6 text-center">
+        <div class="max-w-2xl mx-auto">
+            <div class="inline-block bg-white px-5 py-1.5 rounded-full text-xs font-bold text-orange-400 mb-6 border border-orange-100 tracking-widest uppercase">
+                Happy Life Design Tool
+            </div>
+            <h1 class="text-3xl md:text-5xl title-font font-bold mb-6 text-slate-800 leading-tight">
+                わたしの未来デザイン帳
+            </h1>
+            <p class="text-sm md:text-base text-slate-500 max-w-lg mx-auto leading-relaxed">
+                「何か始めてみたいけれど、何からすればいい？」<br>
+                そんな不安を、ワクワクに変えるお手伝いをします。<br>
+                まずは3つの質問に、直感で答えてみてくださいね。
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-5">
+
+        <!-- 質問エリア -->
+        <div id="quiz-section" class="note-card p-8 md:p-14">
+            
+            <!-- 質問 1 -->
+            <div id="q1" class="fade-in">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="step-circle">1</div>
+                    <h2 class="text-xl md:text-2xl font-bold text-slate-700">一番の「目標」はどれに近いですか？</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button class="choice-btn group" onclick="nextQ(1, 'fast')">
+                        <div class="text-sm font-bold text-orange-500 mb-2">手軽にスタートしたい</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">まずは、今日明日からでも始められて、すぐにお小遣いになるような確かなことから始めたい。</p>
+                    </button>
+                    <button class="choice-btn group" onclick="nextQ(1, 'future')">
+                        <div class="text-sm font-bold text-orange-500 mb-2">自分を磨いていきたい</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">時間はかかっても、将来的に在宅でお仕事ができるような「自分だけの特技」を身につけたい。</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 質問 2 -->
+            <div id="q2" class="hidden fade-in">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="step-circle">2</div>
+                    <h2 class="text-xl md:text-2xl font-bold text-slate-700">一日の中で使える時間はどれくらい？</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button class="choice-btn" onclick="nextQ(2, 'low')">
+                        <div class="font-bold text-sm text-orange-500 mb-2">少しだけ</div>
+                        <p class="text-[11px] text-slate-400">家事の合間、スマホで30分くらい。</p>
+                    </button>
+                    <button class="choice-btn" onclick="nextQ(2, 'mid')">
+                        <div class="font-bold text-sm text-orange-500 mb-2">1時間くらい</div>
+                        <p class="text-[11px] text-slate-400">夜、子供や夫が寝たあとにゆっくり。</p>
+                    </button>
+                    <button class="choice-btn" onclick="nextQ(2, 'high')">
+                        <div class="font-bold text-sm text-orange-500 mb-2">たっぷり</div>
+                        <p class="text-[11px] text-slate-400">日中や週末、がんばって時間をとりたい。</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 質問 3 -->
+            <div id="q3" class="hidden fade-in">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="step-circle">3</div>
+                    <h2 class="text-xl md:text-2xl font-bold text-slate-700">どんな作業が楽しそう？</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button class="choice-btn" onclick="showResult('organize')">
+                        <div class="font-bold text-sm text-orange-500 mb-2">お片付け</div>
+                        <p class="text-[11px] text-slate-400">身の回りがスッキリ整理されると嬉しい。</p>
+                    </button>
+                    <button class="choice-btn" onclick="showResult('chat')">
+                        <div class="font-bold text-sm text-orange-500 mb-2">おしゃべり</div>
+                        <p class="text-[11px] text-slate-400">誰かに教えたり、文章で伝えるのが好き。</p>
+                    </button>
+                    <button class="choice-btn" onclick="showResult('learn')">
+                        <div class="font-bold text-sm text-orange-500 mb-2">新しいこと</div>
+                        <p class="text-[11px] text-slate-400">最新のアプリや道具を触るのが面白い。</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 結果エリア -->
+        <div id="result-area" class="hidden">
+            <div class="flex flex-col lg:flex-row gap-8">
+                
+                <!-- メイン診断結果 -->
+                <div class="lg:w-2/3 space-y-8">
+                    <div class="note-card p-8 md:p-12 border-t-[12px] border-orange-400">
+                        <div class="mb-10">
+                            <span class="text-[10px] font-bold text-orange-400 border border-orange-100 px-3 py-1 rounded-full uppercase tracking-widest">Diagnosis Result</span>
+                            <h2 id="res-name" class="text-2xl md:text-3xl font-bold mt-4 mb-4 text-slate-800">---タイプ</h2>
+                            <p id="res-desc" class="text-sm text-slate-500 leading-relaxed"></p>
+                        </div>
+
+                        <!-- 3ヶ月の進め方 -->
+                        <div class="space-y-8">
+                            <h3 class="font-bold text-lg text-slate-700 flex items-center gap-2">
+                                <i class="fas fa-shoe-prints text-orange-300"></i> あなたの「はじめの一歩」
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-orange-50 p-6 rounded-2xl">
+                                    <div class="text-[10px] font-bold text-orange-400 mb-1">【STEP 1】まずは「体験」してみよう</div>
+                                    <p id="step1-text" class="text-sm text-slate-600 font-bold"></p>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl border border-slate-100">
+                                    <div class="text-[10px] font-bold text-slate-400 mb-1">【STEP 2】少しずつ「お仕事」に</div>
+                                    <p id="step2-text" class="text-sm text-slate-500"></p>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl border border-slate-100">
+                                    <div class="text-[10px] font-bold text-slate-400 mb-1">【STEP 3】自分の「楽しみ」へ</div>
+                                    <p id="step3-text" class="text-sm text-slate-500"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- メッセージ -->
+                    <div class="bg-white p-8 rounded-3xl border-2 border-dashed border-orange-100">
+                        <h4 class="font-bold text-orange-500 flex items-center gap-2 mb-3">
+                            <i class="fas fa-heart text-sm"></i> 大切なあなたへ
+                        </h4>
+                        <p id="mentor-text" class="text-sm text-slate-600 leading-loose"></p>
+                    </div>
+                </div>
+
+                <!-- サイドバー: みんながやってること -->
+                <div class="lg:w-1/3 space-y-6">
+                    <div class="bg-slate-800 text-white p-8 rounded-[2rem] shadow-xl">
+                        <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+                            <i class="fas fa-check text-orange-400"></i> 今すぐできる！<br>魔法のTODOリスト
+                        </h3>
+                        <div class="space-y-5">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" class="mt-1 accent-orange-400 w-4 h-4">
+                                <span class="text-xs text-slate-300 leading-relaxed"><strong>スマホを整理する</strong><br>使っていないアプリを1つ消すだけで、新しい情報が入るスペースができます。</span>
+                            </label>
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" class="mt-1 accent-orange-400 w-4 h-4">
+                                <span class="text-xs text-slate-300 leading-relaxed"><strong>お財布の中を見る</strong><br>いらないレシートを捨てて、お金の通り道をきれいにしましょう。</span>
+                            </label>
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" class="mt-1 accent-orange-400 w-4 h-4">
+                                <span class="text-xs text-slate-300 leading-relaxed"><strong>公式LINEに挨拶する</strong><br>まずは「診断しました！」と一言。誰かと繋がることが成功への一番の近道です。</span>
+                            </label>
+                        </div>
+
+                        <div class="mt-10 pt-8 border-t border-white/10">
+                            <p class="text-xs text-slate-400 mb-6 text-center">
+                                「一人じゃやっぱり不安…」<br>「何から聞けばいい？」<br>そんな時は、お気軽にどうぞ。
+                            </p>
+                            <!-- 誘導先リンクを更新 -->
+                            <a href="https://fx149rmt.autosns.app/addfriend/s/rxfI8YRiqL/@065abypx" target="_blank" class="block w-full py-4 bg-[#06C755] text-white text-center rounded-full font-bold text-sm shadow-lg transition-transform active:scale-95">
+                                <i class="fab fa-line mr-1 text-lg"></i> 公式LINEで個別相談
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-24 text-center py-10 opacity-50">
+        <p class="text-[10px] font-bold tracking-[0.4em] uppercase">&copy; 2026 わたしの未来デザイン帳</p>
+    </footer>
+
+    <script>
+        let results = {};
+
+        function nextQ(num, val) {
+            results[`q${num}`] = val;
+            document.getElementById(`q${num}`).classList.add('hidden');
+            const next = document.getElementById(`q${num+1}`);
+            if (next) next.classList.remove('hidden');
+        }
+
+        function showResult(lastVal) {
+            results['q3'] = lastVal;
+            document.getElementById('quiz-section').classList.add('hidden');
+            document.getElementById('result-area').classList.remove('hidden');
+            document.getElementById('result-area').classList.add('fade-in');
+            
+            const data = analyze();
+            render(data);
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+
+        function analyze() {
+            const { q1, q3 } = results;
+
+            // お片付け・即金ルート
+            if (q1 === 'fast' || q3 === 'organize') {
+                return {
+                    name: "身の回りを整えて稼ぐ「堅実」タイプ",
+                    desc: "新しいことを学ぶより、まずは身の回りの不要なものを手放して、スッキリすることから始めるのが一番向いているタイプです。家がきれいになり、同時にお小遣いも手に入るので、一石二鳥ですね！",
+                    s1: "家の中の「1年以上使っていないもの」を、フリマアプリに出品してみましょう。",
+                    s2: "お買い物のついでにポイントが貯まる「ポイ活」を極めて、月5,000円の節約を目指します。",
+                    s3: "不用品販売で得た資金を元に、少し本格的な「お買い物転売」や、在宅ワークへの挑戦を考えましょう。",
+                    mentor: "最初は「これ、本当に売れるかな？」と不安になるかもしれませんが、まずは1つ出してみるだけで世界が変わります。あなたがいらないと思ったものが、誰かの宝物になる喜びをぜひ体験してください。"
+                };
+            }
+
+            // 文章・おしゃべりルート
+            if (q3 === 'chat') {
+                return {
+                    name: "想いを言葉にして伝える「発信」タイプ",
+                    desc: "自分の経験や感じたことを、誰かに伝えることに喜びを感じるタイプです。最新のAIを「秘書」として使いながら、おうちでコツコツ文章を書く働き方がとても合っています。",
+                    s1: "まずは無料のブログを開設して、自分の日常や好きなことを書いてみましょう。",
+                    s2: "AI（ChatGPT）に文章を手伝ってもらい、プロのような読みやすい記事作成に挑戦しましょう。",
+                    s3: "自分の書いた記事に「おすすめ商品」を載せて、紹介料（アフィリエイト）を頂く準備を整えます。",
+                    mentor: "「私に書けることなんてあるかしら？」と思う必要はありません。あなたの何気ない毎日の工夫が、誰かにとっては最高の教科書になります。まずは自分を表現する楽しさを味わいましょう。"
+                };
+            }
+
+            // 最新ツール・AIルート
+            return {
+                name: "AIを味方にして時短で稼ぐ「最先端」タイプ",
+                desc: "新しいものが好きで、効率よく進めたいタイプです。話題のAIツールを賢く使いこなして、自分の時間をしっかり守りながら収益を作る仕組みづくりに向いています。",
+                s1: "AIを使って「1分以内の短い動画」を作ってみましょう。",
+                s2: "SNS（TikTokやインスタ）のアカウントを作り、AIで作った動画を投稿してみます。",
+                s3: "集まったファンの方に向けて、AIと一緒に考えた企画を提案していきましょう。",
+                mentor: "AIは魔法の道具ではありませんが、あなたを助けてくれる優秀なパートナーになります。難しく考えず、おしゃべりな電卓を触るような感覚で、遊びながら触れてみてくださいね。"
+            };
+        }
+
+        function render(d) {
+            document.getElementById('res-name').innerText = d.name;
+            document.getElementById('res-desc').innerText = d.desc;
+            document.getElementById('step1-text').innerText = d.s1;
+            document.getElementById('step2-text').innerText = d.s2;
+            document.getElementById('step3-text').innerText = d.s3;
+            document.getElementById('mentor-text').innerText = d.mentor;
+        }
+    </script>
+</body>
+</html>
